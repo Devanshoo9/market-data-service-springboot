@@ -1,0 +1,39 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:marketdata;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+  flyway:
+    enabled: false
+
+marketdata:
+  jwt:
+    issuer: market-data-service-test
+    secret: test-secret-test-secret-test-secret-test-secret
+    expiration-minutes: 30
+  okx:
+    rest-base-url: https://www.okx.com
+    ws-public-url: wss://ws.okx.com:8443/ws/v5/public
+    top-pairs-limit: 20
+    order-book-depth: 15
+    reconnect:
+      initial-delay-ms: 50
+      max-delay-ms: 100
+      max-attempts: 2
+  session:
+    ttl-minutes: 30
+    redis-user-token-prefix: test:user:
+    redis-token-user-prefix: test:token:
+    invalidation-channel: test:invalidation
+  rate-limit:
+    login-max-requests: 100
+    login-window-seconds: 60
+    market-max-requests: 100
+    market-window-seconds: 60
+    websocket-max-requests: 100
+    websocket-window-seconds: 60

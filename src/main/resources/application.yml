@@ -1,0 +1,69 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: market-data-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/marketdata}
+    username: ${DB_USERNAME:marketdata}
+    password: ${DB_PASSWORD:marketdata}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+  flyway:
+    enabled: true
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: 2s
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  metrics:
+    tags:
+      application: market-data-service
+
+logging:
+  level:
+    root: INFO
+    com.devansh.marketdata: INFO
+
+marketdata:
+  jwt:
+    issuer: ${JWT_ISSUER:market-data-service}
+    secret: ${JWT_SECRET:change-this-secret-to-at-least-32-characters-for-prod}
+    expiration-minutes: ${JWT_EXPIRATION_MINUTES:30}
+  okx:
+    rest-base-url: ${OKX_REST_BASE_URL:https://www.okx.com}
+    ws-public-url: ${OKX_WS_PUBLIC_URL:wss://ws.okx.com:8443/ws/v5/public}
+    top-pairs-limit: ${OKX_TOP_PAIRS_LIMIT:20}
+    order-book-depth: ${OKX_ORDER_BOOK_DEPTH:15}
+    reconnect:
+      initial-delay-ms: ${OKX_RECONNECT_INITIAL_DELAY_MS:1000}
+      max-delay-ms: ${OKX_RECONNECT_MAX_DELAY_MS:30000}
+      max-attempts: ${OKX_RECONNECT_MAX_ATTEMPTS:10}
+  session:
+    ttl-minutes: ${SESSION_TTL_MINUTES:30}
+    redis-user-token-prefix: marketdata:session:user:
+    redis-token-user-prefix: marketdata:session:token:
+    invalidation-channel: marketdata:session:invalidated
+  rate-limit:
+    login-max-requests: ${RATE_LIMIT_LOGIN_MAX_REQUESTS:5}
+    login-window-seconds: ${RATE_LIMIT_LOGIN_WINDOW_SECONDS:60}
+    market-max-requests: ${RATE_LIMIT_MARKET_MAX_REQUESTS:120}
+    market-window-seconds: ${RATE_LIMIT_MARKET_WINDOW_SECONDS:60}
+    websocket-max-requests: ${RATE_LIMIT_WS_MAX_REQUESTS:30}
+    websocket-window-seconds: ${RATE_LIMIT_WS_WINDOW_SECONDS:60}
